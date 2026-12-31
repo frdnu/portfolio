@@ -6,7 +6,7 @@
   <title>
    Fardeen Usman | Full-stack developer portfolio
   </title>
-  <link href="style.css" rel="stylesheet"/>
+  <link href="style.css?v=563f6abb0a" rel="stylesheet"/>
  </head>
  <body>
   <a class="skip" href="#projects">
@@ -70,12 +70,11 @@
     </svg>
    </div>
    <section id="projects" tabindex="-1">
-    <h2>
-     Selected projects
-    </h2>
+    <div class="gallery-heading">
+     <h2>Selected projects</h2>
+     <div id="filters"></div>
+    </div>
     <div>
-     <div id="filters">
-     </div>
      <div id="gallery">
      </div>
      <p hidden="" id="empty">
@@ -115,11 +114,10 @@
      <p>
       A full-stack developer builds both what people see and what runs behind it: interfaces, APIs, data storage and deployment. I chose it because I enjoy taking an idea all the way to a working product.
      </p>
-     <div class="scroll" tabindex="0">
+     <div class="comparison">
       <table>
        <tr>
-        <th>
-        </th>
+        <th>Area</th>
         <th>
          Where I am
         </th>
@@ -131,10 +129,10 @@
         <td>
          Frontend
         </td>
-        <td>
+        <td data-label="Where I am">
          React and JavaScript in projects
         </td>
-        <td>
+        <td data-label="What the role needs">
          Accessibility, testing
         </td>
        </tr>
@@ -142,10 +140,10 @@
         <td>
          Backend
         </td>
-        <td>
+        <td data-label="Where I am">
          Flask and Express APIs
         </td>
-        <td>
+        <td data-label="What the role needs">
          Authentication, security
         </td>
        </tr>
@@ -153,10 +151,10 @@
         <td>
          Data
         </td>
-        <td>
+        <td data-label="Where I am">
          SQL fundamentals
         </td>
-        <td>
+        <td data-label="What the role needs">
          Schema design, migrations
         </td>
        </tr>
@@ -164,10 +162,10 @@
         <td>
          Delivery
         </td>
-        <td>
+        <td data-label="Where I am">
          Git and GitHub
         </td>
-        <td>
+        <td data-label="What the role needs">
          Automated tests, CI, cloud hosting
         </td>
        </tr>
@@ -194,7 +192,7 @@
      Skills
     </h2>
     <div>
-     <div class="scroll" tabindex="0">
+     <div class="comparison">
       <table>
        <tr>
         <th>
@@ -214,13 +212,13 @@
         <td>
          Frontend
         </td>
-        <td>
+        <td data-label="Skills">
          HTML, CSS, JavaScript, React
         </td>
-        <td>
+        <td data-label="Level">
          Used in projects
         </td>
-        <td>
+        <td data-label="Evidence">
          <a href="#maritime">
           Maritime
          </a>
@@ -230,13 +228,13 @@
         <td>
          Backend
         </td>
-        <td>
+        <td data-label="Skills">
          Node.js, Socket.io
         </td>
-        <td>
+        <td data-label="Level">
          Used in projects
         </td>
-        <td>
+        <td data-label="Evidence">
          <a href="#maritime">
           Maritime
          </a>
@@ -246,13 +244,13 @@
         <td>
          Python
         </td>
-        <td>
+        <td data-label="Skills">
          Streamlit, API integration
         </td>
-        <td>
+        <td data-label="Level">
          Used in projects
         </td>
-        <td>
+        <td data-label="Evidence">
          <a href="#inbox">
           Inbox Copilot
          </a>
@@ -262,13 +260,13 @@
         <td>
          Databases
         </td>
-        <td>
+        <td data-label="Skills">
          SQL, MySQL
         </td>
-        <td>
+        <td data-label="Level">
          Practised in coursework
         </td>
-        <td>
+        <td data-label="Evidence">
          Coursework
         </td>
        </tr>
@@ -276,13 +274,13 @@
         <td>
          Tools
         </td>
-        <td>
+        <td data-label="Skills">
          Git, GitHub
         </td>
-        <td>
+        <td data-label="Level">
          Used in projects
         </td>
-        <td>
+        <td data-label="Evidence">
          <a href="#inbox">
           Inbox Copilot
          </a>
@@ -292,13 +290,13 @@
         <td>
          Professional
         </td>
-        <td>
+        <td data-label="Skills">
          Teamwork, working to deadlines
         </td>
-        <td>
+        <td data-label="Level">
          Hackathons
         </td>
-        <td>
+        <td data-label="Evidence">
          <a href="#inbox">
           Inbox Copilot
          </a>
@@ -540,7 +538,7 @@
     LinkedIn
    </a>
   </footer>
-  <script src="script.js">
+  <script src="script.js?v=34fbe1fb02">
   </script>
  </body>
 </html>
