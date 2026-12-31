@@ -13,109 +13,97 @@
    Skip to projects
   </a>
   <header>
-   <a class="brand" href="#home">
-    Fardeen Usman
-   </a>
-   <button aria-controls="nav" aria-expanded="false" id="menu">
-    Menu
-   </button>
-   <nav aria-label="Main" id="nav">
-    <a href="#about">
-     About
-    </a>
-    <a href="#career">
-     Career
-    </a>
-    <a href="#skills">
-     Skills
-    </a>
-    <a href="#education">
-     Education
-    </a>
-    <a href="#projects">
-     Projects
-    </a>
-    <a href="#roadmap">
-     Roadmap
-    </a>
-    <a href="#resume">
-     Resume
-    </a>
-    <a href="#journal">
-     Journal
-    </a>
-    <a href="#contact">
-     Contact
-    </a>
+   <a class="brand" href="#home" aria-label="Fardeen Usman home">F<span>/</span>U</a>
+   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+   <nav id="nav" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#career">Career</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#journal">Journal</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
    </nav>
   </header>
   <main>
    <div id="home" tabindex="-1">
     <div>
-     <small>
-      UMT Lahore   /   BS Computer Science
-     </small>
+     <small class="role">Aspiring full-stack developer</small>
      <h1>Fardeen<br>Usman<span>.</span></h1>
-     <h3>
-      Aspiring full-stack developer
-     </h3>
-     <p>
-      I build web apps with React, Node.js and Python, from a fleet simulator to a tool that ranks student opportunities.
-     </p>
+     <p>I’m a computer science student at UMT Lahore. I build web apps with React, Node.js and Python, from the interface to the API.</p>
      <div class="actions">
-      <a class="btn" href="#projects">
-       View my projects
-      </a>
-      <a class="btn alt" href="#contact">
-       Contact me
-      </a>
+      <a class="btn" href="#projects">View my projects <span aria-hidden="true">↓</span></a>
+      <a class="btn alt" href="#contact">Contact me</a>
      </div>
     </div>
-    <figure>
-     <div class="scope">
-      <canvas aria-label="Animated simulation of 15 ships following three routes" height="900" width="900">
-      </canvas>
+    <svg class="stack" viewBox="0 0 500 456" role="img" aria-label="Three layers of a web app, representing the interface, application logic and data">
+     <defs>
+      <linearGradient id="glass" x2=".8" y2="1">
+       <stop stop-color="#58595b"/><stop offset=".52" stop-color="#28292b"/><stop offset="1" stop-color="#151617"/>
+      </linearGradient>
+      <linearGradient id="edge">
+       <stop stop-color="#595a5c"/><stop offset=".47" stop-color="#18181a"/><stop offset=".5" stop-color="#535458"/><stop offset=".54" stop-color="#292a2b"/><stop offset="1" stop-color="#0d0e0e"/>
+      </linearGradient>
+      <linearGradient id="orange" x2=".2" y2="1">
+       <stop stop-color="#a33607"/><stop offset=".7" stop-color="#ff691e"/><stop offset="1" stop-color="#ffad61"/>
+      </linearGradient>
+      <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".22"/></pattern>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="19"/></filter>
+      <path id="face" d="M-163 -8 L-14 -88 Q0 -95 14 -88 L163 -8 Q178 0 163 8 L14 88 Q0 95 -14 88 L-163 8 Q-178 0 -163 -8Z"/>
+      <path id="side" d="M-170.5 0 V15 Q-170 19 -163 23 L-14 103 Q0 110 14 103 L163 23 Q170 19 170.5 15 V0Z"/>
+      <g id="slab" stroke="#888" stroke-width=".9"><use href="#side" fill="url(#edge)"/><use href="#face" fill="url(#glass)"/></g>
+     </defs>
+     <rect width="500" height="456" fill="url(#dots)"/>
+     <g transform="translate(250 225)">
+      <use href="#slab" y="87"/>
+      <use href="#face" y="55" fill="#ff5900" opacity=".46" filter="url(#glow)"/>
+      <use href="#side" fill="#d74406" stroke="#ff954b"/>
+      <use href="#face" fill="url(#orange)" stroke="#ffcf98" stroke-width="2"/>
+      <g class="lid">
+       <use href="#slab" y="-87"/>
+       <path transform="translate(0 -87) scale(1 .58) rotate(40)" d="M-35 -29 L-67 0 -35 29 M14 -48 L-14 48 M35 -29 L67 0 35 29" stroke="#fff9ef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+      <g stroke="#ff934f" fill="none"><path d="M-178 -85H-215v173h37 M178 -85h37V88h-37" stroke-dasharray="3 5"/><path d="M-221 0h12m-6 -6v12 M209 0h12m-6 -6v12"/></g>
+     </g>
+    </svg>
+   </div>
+   <section id="projects" tabindex="-1">
+    <h2>
+     Selected projects
+    </h2>
+    <div>
+     <div id="filters">
      </div>
-     <figcaption>
-      <small>
-       ● Fleet simulation
-      </small>
-      <button id="pause">
-       Pause
-      </button>
-     </figcaption>
-    </figure>
-   </div>
-   <div class="stats">
-    <b>
-     03
-     <em>
-      Projects
-     </em>
-    </b>
-    <b>
-     02
-     <em>
-      Hackathon finals
-     </em>
-    </b>
-    <b>
-     15
-     <em>
-      Simulated ships
-     </em>
-    </b>
-   </div>
+     <div id="gallery">
+     </div>
+     <p hidden="" id="empty">
+     </p>
+     <h3 class="gap">
+      Case studies
+     </h3>
+     <div id="cases">
+     </div>
+     <noscript>
+      Turn on JavaScript to see projects, or visit
+      <a href="https://github.com/frdnu">
+       github.com/frdnu
+      </a>
+      .
+     </noscript>
+    </div>
+   </section>
    <section id="about" tabindex="-1">
     <h2>
      About me
     </h2>
     <div>
      <p>
-      I’m a Computer Science student at UMT Lahore who likes building things people can actually use. I ran Go’Tap, a small service in Kuwait helping local businesses with their Google profiles and NFC review cards, and I’ve reached the finals of two hackathons.
+      I ran Go’Tap in Kuwait, helping small businesses manage their Google profiles and collect reviews with NFC cards. Writing the site in Arabic and English made me think about how customers move from reading a page to asking a question.
      </p>
      <p>
-      I’m interested in web applications and practical AI features. I value reliability, teamwork and continuous learning. My experience so far is coursework, hackathons, personal projects and my own small business; I haven’t held a developer job yet.
+      I’ve since reached two hackathon finals. On the Inbox Copilot team, I saw how the quality of the data behind a screen affects the decisions people make with it. I want to keep working on both sides of that connection.
      </p>
     </div>
    </section>
@@ -377,31 +365,6 @@
        Agentic AI and AWS workshops, IEEE UMT Chapter
       </li>
      </ul>
-    </div>
-   </section>
-   <section id="projects" tabindex="-1">
-    <h2>
-     Projects
-    </h2>
-    <div>
-     <div id="filters">
-     </div>
-     <div id="gallery">
-     </div>
-     <p hidden="" id="empty">
-     </p>
-     <h3 class="gap">
-      Case studies
-     </h3>
-     <div id="cases">
-     </div>
-     <noscript>
-      Turn on JavaScript to see projects, or visit
-      <a href="https://github.com/frdnu">
-       github.com/frdnu
-      </a>
-      .
-     </noscript>
     </div>
    </section>
    <section id="roadmap" tabindex="-1">

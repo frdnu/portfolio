@@ -9,7 +9,26 @@ const projects = [
 ];
 const $ = s => document.querySelector(s);
 const pic = p => p.image ? `<img class="thumb" loading="lazy" src="${p.image}" alt="${p.title} preview">` : `<div class="thumb">${p.thumb}</div>`;
-$('#gallery').innerHTML = projects.map(p => `<div class="project" data-cat="${p.cat}">${pic(p)}<div><h3>${p.title}</h3><p>${p.text[0]}<br>${p.text[4]}<br>Status: ${p.status}</p><a href="#${p.id}">Read case study</a> &nbsp; <a href="${p.repo}" target="_blank" rel="noopener">Source code</a></div></div>`).join('');
+// Each card and its case study share one project record.
+const stacks = {
+ maritime: 'React · Node.js · Socket.io',
+ inbox: 'Python · Streamlit · Groq',
+ gotap: 'Next.js · React · TypeScript'
+};
+$('#gallery').innerHTML = projects.map(p => `
+ <div class="project" data-cat="${p.cat}">
+  <div class="shot">${pic(p)}</div>
+  <div class="info">
+   <small>${p.status}</small>
+   <h3>${p.title}</h3>
+   <p>${p.text[0]}</p>
+   <b>${stacks[p.id]}</b>
+   <div class="links">
+    <a href="#${p.id}">Read case study</a>
+    <a href="${p.repo}" target="_blank" rel="noopener">Source code</a>
+   </div>
+  </div>
+ </div>`).join('');
 $('#cases').innerHTML = projects.map(p => `<details id="${p.id}"><summary>${p.title}</summary><dl>${fields.map((f,i) => `<dt>${f}</dt><dd>${p.text[i]}${f === 'Evidence' && p.image ? pic(p) : ''}</dd>`).join('')}<dt>Source</dt><dd><a href="${p.repo}">${p.repo}</a></dd></dl></details>`).join('');
 for (const c of ['All','React','Python','AI','Business']) {
  const b = document.createElement('button'); b.textContent = c; b.setAttribute('aria-pressed', c === 'All');
@@ -53,61 +72,3 @@ document.addEventListener('keydown', event => {
 nav.addEventListener('focusout', event => {
  if (!nav.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
 });
-
-// Draw in a 450-unit square at double resolution. No vessel data is fetched.
-const ctx = $('canvas').getContext('2d');
-ctx.scale(2,2);
-const tau = Math.PI*2;
-function drawRadar(t) {
- ctx.clearRect(0,0,450,450);
- ctx.save();
- ctx.translate(225,225);
- ctx.strokeStyle='#32616c';
- ctx.fillStyle='#091f29';
- for(const r of [190,145,96,48]){
-  ctx.beginPath(); ctx.arc(0,0,r,0,tau);
-  if(r===190) ctx.fill();
-  ctx.stroke();
- }
- for(let i=0;i<120;i++){
-  ctx.rotate(tau/120);
-  ctx.beginPath(); ctx.moveTo(0,190); ctx.lineTo(0,i%30===0?0:i%5===0?179:186); ctx.stroke();
- }
- ctx.fillStyle='#99c4c9'; ctx.font='bold 13px monospace'; ctx.textAlign='center';
- for(const [label,x,y] of [['N',0,-201],['S',0,210],['W',-206,5],['E',206,5]]) ctx.fillText(label,x,y);
- ctx.rotate(t/1200);
- const beam=ctx.createConicGradient(0,0,0);
- beam.addColorStop(0,'#62e2ce00'); beam.addColorStop(1,'#62e2ce55');
- ctx.fillStyle=beam;
- ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,189,0,1.08);ctx.fill();
- ctx.rotate(1.08);ctx.fillStyle='#81eada';ctx.fillRect(0,0,190,1.5);
- ctx.rotate(-1.08-t/1200);
- for(let lane=0;lane<3;lane++){
-  ctx.save();ctx.rotate([-0.42,0.68,-1.15][lane]);ctx.translate(0,[-65,52,22][lane]);
-  ctx.setLineDash([4,6]);ctx.strokeStyle='#64909a';
-  ctx.beginPath();ctx.moveTo(-158,0);ctx.lineTo(158,0);ctx.stroke();
-  for(let i=0;i<5;i++){
-   const x=(i*63+lane*31+t*(lane+1)/180)%315-157;
-   ctx.fillStyle=lane===0?'#ff894a':'#a7ebe1';
-   ctx.beginPath();ctx.moveTo(x+7,0);ctx.lineTo(x-5,-4);ctx.lineTo(x-3,0);ctx.lineTo(x-5,4);ctx.fill();
-  }
-  ctx.restore();
- }
- ctx.restore();
-}
-let elapsed=0, last=0, frame;
-function animate(now){
- if(last) elapsed+=now-last;
- last=now;
- drawRadar(elapsed);
- frame=requestAnimationFrame(animate);
-}
-function runRadar(play){
- cancelAnimationFrame(frame);
- last=0;
- $('#pause').textContent=play?'Pause':'Play';
- if(play) frame=requestAnimationFrame(animate);
-}
-drawRadar(0);
-runRadar(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-$('#pause').onclick=()=>runRadar($('#pause').textContent==='Play');
